@@ -1,0 +1,379 @@
+/* src/Home.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f5f6fa;
+}
+
+/* Navbar */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #fff;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #ff4d4d;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.icons i {
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.signup {
+  margin-left: 15px;
+  padding: 8px 15px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  margin: 40px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.left {
+  width: 50%;
+  background: #dff1f4;
+  padding: 60px;
+}
+
+.badge {
+  background: #fff;
+  padding: 8px 15px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.left h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.left p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.info span {
+  margin-right: 20px;
+  background: #eee;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.author img {
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.btn {
+  margin-top: 30px;
+  padding: 15px 25px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Right Hero Image */
+.right {
+  width: 50%;
+}
+
+.right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+}
+
+.modal-box h2 {
+  margin-bottom: 20px;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.modal-box input:focus {
+  outline: none;
+  border-color: #ff4d4d;
+  box-shadow: 0 0 5px rgba(255,77,77,0.5);
+}
+
+.modal-box button {
+  width: 48%;
+  padding: 10px;
+  margin: 10px 1%;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modal-box .signup-btn {
+  background: black;
+  color: white;
+}
+
+.modal-box .cancel-btn {
+  background: #ccc;
+  color: #333;
+}
+
+/* Admin Panel */
+#admin {
+  display: none;
+  padding: 50px;
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .hero {
+    flex-direction: column;
+  }
+  .left, .right {
+    width: 100%;
+  }
+  .modal-box {
+    width: 90%;
+  }
+}
+
+
+/* ================= ANIMATIONS ================= */
+
+/* page load animation */
+body {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CARD hover animation */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* HEART animation */
+.favorite {
+  transition: 0.3s;
+}
+
+.favorite:hover {
+  transform: scale(1.4) rotate(10deg);
+}
+
+/* HERO image floating animation */
+.hero-right img {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* INSTAGRAM CARD hover */
+.ig-post {
+  transition: 0.3s ease;
+}
+
+.ig-post:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* INSTAGRAM image zoom */
+.ig-img {
+  transition: 0.4s ease;
+}
+
+.ig-post:hover .ig-img {
+  transform: scale(1.05);
+}
+
+/* BUTTON pulse animation */
+.insta-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0,0,0,0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(0,0,0,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0,0,0,0);
+  }
+}
+
+/* HERO BUTTON FIX */
+.hero-left button {
+  padding: 12px 28px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 50px;
+}
+
+/* hover effect */
+.hero-left button:hover {
+  background: #333;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* click effect */
+.hero-left button:active {
+  transform: scale(0.95);
+}
+
+/* INSTAGRAM RASMLARNI PASTGA TUSHIRISH */
+.ig-post {
+  margin-top: 70px; /* hammasi bir xil pastga tushadi */
+}
+
+.socials {
+  display: flex;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.socials svg {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.socials svg:hover {
+  transform: scale(1.3);
+  color: orange;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 18px;
+}
+
+.icon:hover {
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* hover colors */
+.fb:hover {
+  background: #1877f2;
+  color: white;
+}
+
+.tw:hover {
+  background: #1da1f2;
+  color: white;
+}
+
+.ig:hover {
+  background: #e1306c;
+  color: white;
+}
